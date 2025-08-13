@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tasks-api:latest
+    container_name: tasks-api
+    ports:
+      - "8080:8080"
+    # Можно переопределить флаги запуска
+    command: ["-addr=:8080", "-log-buffer=1024", "-shutdown-timeout=10s"]
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
